@@ -2840,6 +2840,60 @@
     "output_filename_pattern": "hudsonrock_phone_{{INPUT__phone}}_{{TIMESTAMP}}.json"
   },
   {
+    "id": "darkradar-email",
+    "name": "Dark Radar — Email Lookup",
+    "description": "Check if an email appears in infostealer logs via Dark Radar's free API.",
+    "notes": "Free OSINT API by Dark Radar. No API key required. Masked summary: found or not, last seen, malware family (domains: exact counts and top families).",
+    "command_template": "curl -s 'https://api.darkradar.com/api/data?searchType=email&searchValue={{email}}'",
+    "input_fields": [
+      {
+        "id": "email",
+        "label": "Email:",
+        "type": "text",
+        "placeholder": "user@example.com",
+        "default_value": ""
+      }
+    ],
+    "requires_clone": false,
+    "output_filename_pattern": "darkradar_email_{{INPUT__email}}_{{TIMESTAMP}}.json"
+  },
+  {
+    "id": "darkradar-username",
+    "name": "Dark Radar — Username Lookup",
+    "description": "Check if a username appears in infostealer logs via Dark Radar's free API.",
+    "notes": "Free OSINT API by Dark Radar. No API key required. Masked summary: found or not, last seen, malware family (domains: exact counts and top families).",
+    "command_template": "curl -s 'https://api.darkradar.com/api/data?searchType=username&searchValue={{username}}'",
+    "input_fields": [
+      {
+        "id": "username",
+        "label": "Username:",
+        "type": "text",
+        "placeholder": "testadmin",
+        "default_value": ""
+      }
+    ],
+    "requires_clone": false,
+    "output_filename_pattern": "darkradar_username_{{INPUT__username}}_{{TIMESTAMP}}.json"
+  },
+  {
+    "id": "darkradar-domain",
+    "name": "Dark Radar — Domain Lookup",
+    "description": "Check if a domain appears in infostealer logs via Dark Radar's free API.",
+    "notes": "Free OSINT API by Dark Radar. No API key required. Masked summary: found or not, last seen, malware family (domains: exact counts and top families).",
+    "command_template": "curl -s 'https://api.darkradar.com/api/data?searchType=domain&searchValue={{domain}}'",
+    "input_fields": [
+      {
+        "id": "domain",
+        "label": "Domain:",
+        "type": "text",
+        "placeholder": "example.com",
+        "default_value": ""
+      }
+    ],
+    "requires_clone": false,
+    "output_filename_pattern": "darkradar_domain_{{INPUT__domain}}_{{TIMESTAMP}}.json"
+  },
+  {
     "id": "dnstwist-builtin",
     "name": "DNSTwist Typosquat Finder",
     "description": "Generate and resolve typosquatting/phishing variations of a domain.",
